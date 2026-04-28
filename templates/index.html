@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='node_modules/bootstrap/dist/css/bootstrap.min.css')}}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='master.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-6 offset-3">
+                Привет, {{template_username}}!
+                <a href="/logout">Выйти</a>
+                <a href="/login">Войти</a>
+                <!-- Точка монтрования react -->
+                <div id="root"></div>
+            </div>
+        </div>
+    </div>
+    <script src="static/master.js"></script>
+    <!-- <script>
+        // Создание элемента
+        let btn = document.createElement('button');
+        // Модификация элемента
+        btn.innerText = "Нажми меня!";
+        btn.classList.add("btn", "btn-danger");
+        let mountPoint = document.getElementById("root");
+        // Размещение элемента
+        mountPoint.append(btn);
+        // Добавление обработчиков событий
+        btn.addEventListener("click", e => {
+            // Удаление элемента
+            e.target.remove();
+        })
+    </script>
+    <script>
+        async function loadNews() {
+            let response = await fetch("/api/v1/news");
+            let news = await response.json();
+            let table = document.createElement("table");
+            table.classList.add("table");
+            let tbody = document.createElement("tbody");
+            table.append(tbody);
+            news.forEach(e => {
+                let row = document.createElement("tr");
+                row.insertAdjacentHTML("afterbegin", `
+                    <td>${e.title}</td>
+                    <td>${e.text}</td>
+                    <td>${e.author}</td>
+                    <td>${e.date}</td>
+                `);
+                tbody.append(row);
+            });
+            mountPoint.append(table);
+        }
+        window.onload = loadNews;
+    </script> -->
+</body>
+
+</html>
